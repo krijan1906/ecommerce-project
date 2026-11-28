@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova Admin | Dashboard</title>
+  <style>
+    :root {
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --dark: #0f172a;
+      --gray-900: #0f172a;
+      --gray-800: #1e293b;
+      --gray-700: #334155;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f1f5f9;
+      --white: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 10px;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f1f5f9;
+      color: var(--dark);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button, input, select, textarea { font-family: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ========== LOGIN ========== */
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 20px;
+    }
+    .login-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .login-card .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .login-card .logo span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      margin-top: -2px;
+    }
+    .login-card h2 {
+      text-align: center;
+      font-size: 1.3rem;
+      margin: 24px 0 8px;
+    }
+    .login-card p {
+      text-align: center;
+      color: var(--gray-600);
+      font-size: 0.9rem;
+      margin-bottom: 28px;
+    }
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--gray-700);
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: var(--primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--gray-200);
+      color: var(--gray-700);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+    .login-hint {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--gray-400);
+      text-align: center;
+    }
+
+    /* ========== LAYOUT ========== */
+    #adminApp { display: none; min-height: 100vh; }
+    .sidebar {
+      width: 260px;
+      background: var(--dark);
+      color: white;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+    }
+    .sidebar-logo {
+      padding: 22px 24px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .sidebar-logo span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--gray-400);
+      margin-top: -2px;
+    }
+    .sidebar-nav {
+      flex: 1;
+      padding: 16px 12px;
+      overflow-y: auto;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: var(--gray-400);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-bottom: 4px;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.06); color: white; }
+    .nav-link.active {
+      background: var(--primary);
+      color: white;
+    }
+    .nav-link .icon { font-size: 1.15rem; width: 24px; text-align: center; }
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .user-name { font-size: 0.9rem; font-weight: 600; }
+    .user-role { font-size: 0.75rem; color: var(--gray-400); }
+
+    .main {
+      margin-left: 260px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: white;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--gray-200);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .page-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .content {
+      padding: 28px;
+      flex: 1;
+    }
+
+    /* ========== CARDS & STATS ========== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    .stat-icon.red { background: #ffe4e6; }
+    .stat-icon.blue { background: #dbeafe; }
+    .stat-icon.green { background: #d1fae5; }
+    .stat-icon.orange { background: #fef3c7; }
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .card-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .card-body { padding: 22px; }
+
+    /* ========== TABLE ========== */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    th {
+      font-weight: 600;
+      color: var(--gray-600);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: var(--gray-100);
+    }
+    tr:hover td { background: #fafafa; }
+    .product-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--gray-100);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-new { background: #dbeafe; color: #1d4ed8; }
+    .badge-hot { background: #fee2e2; color: #b91c1c; }
+    .badge-sale { background: #fef3c7; color: #b45309; }
+    .badge-gaming { background: #e0e7ff; color: #4338ca; }
+    .actions {
+      display: flex;
+      gap: 6px;
+    }
+    .actions button {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      background: var(--gray-100);
+      transition: background 0.15s;
+    }
+    .actions button:hover { background: var(--gray-200); }
+    .actions .edit-btn:hover { background: #dbeafe; color: #1d4ed8; }
+    .actions .del-btn:hover { background: #fee2e2; color: #b91c1c; }
+
+    /* ========== FORMS ========== */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      resize: vertical;
+      min-height: 90px;
+    }
+    .form-group textarea:focus { border-color: var(--primary); }
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+      background: white;
+    }
+    .form-group select:focus { border-color: var(--primary); }
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* ========== MODAL ========== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--gray-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-header h3 { font-size: 1.15rem; font-weight: 700; }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--gray-600);
+      line-height: 1;
+    }
+    .modal-body { padding: 22px; }
+
+    /* ========== TOGGLE ========== */
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: var(--gray-200);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .toggle.on { background: var(--success); }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .toggle.on::after { transform: translateX(20px); }
+
+    /* ========== EMPTY ========== */
+    .empty {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--gray-600);
+    }
+    .empty .icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+    /* ========== SECTION ========== */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .sidebar { width: 70px; }
+      .sidebar-logo span, .nav-link span, .user-name, .user-role, .sidebar-footer .btn { display: none; }
+      .sidebar-logo { text-align: center; padding: 18px 10px; font-size: 1.2rem; }
+      .nav-link { justify-content: center; padding: 14px; }
+      .main { margin-left: 70px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .content { padding: 16px; }
+      .topbar { padding: 12px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="logo">
+        TechNova
+        <span>Admin Panel</span>
+      </div>
+      <h2>Welcome back</h2>
+      <p>Sign in to manage your store</p>
+      <form id="loginForm" onsubmit="return handleLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="loginUser" placeholder="admin" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      <div class="login-hint">
+        Demo: username <strong>admin</strong> / password <strong>admin123</strong><br>
+        (Frontend only – replace with your real auth later)
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN APP ==================== -->
+  <div id="adminApp">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        TechNova
+        <span>Admin Panel</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-link active" data-section="dashboard">
+          <span class="icon">📊</span> <span>Dashboard</span>
+        </div>
+        <div class="nav-link" data-section="products">
+          <span class="icon">📦</span> <span>Products</span>
+        </div>
+        <div class="nav-link" data-section="categories">
+          <span class="icon">🗂️</span> <span>Categories</span>
+        </div>
+        <div class="nav-link" data-section="deals">
+          <span class="icon">🏷️</span> <span>Deals & Promos</span>
+        </div>
+        <div class="nav-link" data-section="orders">
+          <span class="icon">🛒</span> <span>Orders</span>
+        </div>
+        <div class="nav-link" data-section="settings">
+          <span class="icon">⚙️</span> <span>Settings</span>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar">A</div>
+          <div>
+            <div class="user-name">Admin</div>
+            <div class="user-role">Super Admin</div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" style="width:100%;color:var(--gray-400);border-color:rgba(255,255,255,0.15);" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main">
+      <header class="topbar">
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportData()">Export JSON</button>
+          <button class="btn btn-primary btn-sm" id="topActionBtn" style="display:none;"></button>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- ========== DASHBOARD ========== -->
+        <div id="section-dashboard" class="section active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon red">📦</div>
+              <div>
+                <div class="stat-value" id="statProducts">0</div>
+                <div class="stat-label">Total Products</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue">🗂️</div>
+              <div>
+                <div class="stat-value" id="statCategories">0</div>
+                <div class="stat-label">Categories</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">🛒</div>
+              <div>
+                <div class="stat-value" id="statOrders">0</div>
+                <div class="stat-label">Mock Orders</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange">🏷️</div>
+              <div>
+                <div class="stat-value" id="statDeals">0</div>
+                <div class="stat-label">Active Deals</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Products</h3>
+              <button class="btn btn-outline btn-sm" onclick="switchSection('products')">View All</button>
+            </div>
+            <div class="card-body table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentProductsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== PRODUCTS ========== -->
+        <div id="section-products" class="section">
+          <div class="card">
+            <div class="card-header">
+              <h3>All Products</h3>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <input type="text" id="productSearch" placeholder="Search products..." style="padding:8px 14px;border:1.5px solid var(--gray-200);border-radius:8px;font-size:0.9rem;outline:none;width:220px;" oninput="renderProductsTable()">
+                <button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Product</button>
+              </div>
+            </div>
+            <div class="card-body table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Brand</th>
+                    <th>Price</th>
+                    <th>Badge</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTable"></tbody>
+              </table>
+              <div class="empty" id="productsEmpty" style="display:none;">
+                <div class="icon">📦</div>
+                <p>No products yet. Click “Add Product” to create one.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== CATEGORIES ========== -->
+        <div id="section-categories" class="section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Navigation Categories</h3>
+              <p style="font-size:0.85rem;color:var(--gray-600);">Toggle visibility of main navigation items on the client site.</p>
+            </div>
+            <div class="card-body">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Route / Hash</th>
+                      <th>Visible on Nav</th>
+                      <th>Order</th>
+                    </tr>
+                  </thead>
+                  <tbody id="categoriesTable"></tbody>
+                </table>
+              </div>
+              <p style="margin-top:16px;font-size:0.85rem;color:var(--gray-600);">
+                Note: This only stores the preference in the browser. When you connect your Django backend you can read these settings and control the real navigation.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== DEALS ========== -->
+        <div id="section-deals" class="section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Black Friday / Promo Settings</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Promo Title</label>
+                  <input type="text" id="dealTitle" value="BLACK FRIDAY DEALS">
+                </div>
+                <div class="form-group">
+                  <label>Badge Text</label>
+                  <input type="text" id="dealBadge" value="GET UP TO 20% OFF On Selected Gadgets & Accessories">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Hero Save Text</label>
+                  <input type="text" id="dealSave" value="SAVE UP TO RS. 50,000">
+                </div>
+                <div class="form-group">
+                  <label>Countdown End Date</label>
+                  <input type="datetime-local" id="dealEndDate">
+                </div>
+              </div>
+              <div class="form-row full">
+                <div class="form-group">
+                  <label>Enable Black Friday Banner</label>
+                  <div style="display:flex;align-items:center;gap:12px;margin-top:8px;">
+                    <div class="toggle on" id="dealToggle" onclick="this.classList.toggle('on')"></div>
+                    <span id="dealToggleLabel">Enabled</span>
+                  </div>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveDeals()">Save Promo Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== ORDERS (MOCK) ========== -->
+        <div id="section-orders" class="section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Mock Orders</h3>
+              <p style="font-size:0.85rem;color:var(--gray-600);">Frontend-only sample data. Replace with real orders from your backend later.</p>
+            </div>
+            <div class="card-body table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SETTINGS ========== -->
+        <div id="section-settings" class="section">
+          <div class="card">
+            <div class="card-header">
+              <h3>Store Settings</h3>
+            </div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Store Name</label>
+                  <input type="text" id="settingStoreName" value="TechNova Pvt. Ltd.">
+                </div>
+                <div class="form-group">
+                  <label>Currency Symbol</label>
+                  <input type="text" id="settingCurrency" value="$">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Support Email</label>
+                  <input type="email" id="settingEmail" value="support@technova.com">
+                </div>
+                <div class="form-group">
+                  <label>Phone</label>
+                  <input type="text" id="settingPhone" value="+977-1-XXXXXXX">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Data Management</h3>
+            </div>
+            <div class="card-body">
+              <p style="margin-bottom:16px;color:var(--gray-600);font-size:0.9rem;">
+                All data is currently stored in the browser’s localStorage. When you build the Django backend, replace the localStorage calls with your API endpoints.
+              </p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <button class="btn btn-outline" onclick="exportData()">Export All Data (JSON)</button>
+                <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Import JSON</button>
+                <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importData(event)">
+                <button class="btn btn-danger" onclick="resetData()">Reset to Default Products</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT MODAL ==================== -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Product</h3>
+        <button class="modal-close" onclick="closeProductModal()">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="productForm" onsubmit="return saveProduct(event)">
+          <input type="hidden" id="productId">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Product Name *</label>
+              <input type="text" id="pName" required placeholder="MacBook Pro 16&quot; M3 Pro">
+            </div>
+            <div class="form-group">
+              <label>Brand *</label>
+              <input type="text" id="pBrand" required placeholder="apple">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="pCategory" required>
+                <option value="laptops">Laptops</option>
+                <option value="phones">Phones</option>
+                <option value="tablets">Tablets</option>
+                <option value="accessories">Accessories</option>
+                <option value="gaming">Gaming</option>
+                <option value="office">Office</option>
+                <option value="desktop">Desktop & Server</option>
+                <option value="gadgets">Gadgets</option>
+                <option value="appliances">Home Appliances</option>
+                <option value="wearables">Wearables</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Sub-category</label>
+              <input type="text" id="pSub" placeholder="macbook / headphones / etc.">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Price (USD) *</label>
+              <input type="number" id="pPrice" required min="0" step="0.01" placeholder="1299">
+            </div>
+            <div class="form-group">
+              <label>Old Price (optional)</label>
+              <input type="number" id="pOldPrice" min="0" step="0.01" placeholder="1499">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Rating (0-5)</label>
+              <input type="number" id="pRating" min="0" max="5" step="0.1" value="4.5">
+            </div>
+            <div class="form-group">
+              <label>Badge</label>
+              <select id="pBadge">
+                <option value="">None</option>
+                <option value="New">New</option>
+                <option value="Hot">Hot</option>
+                <option value="Sale">Sale</option>
+                <option value="Gaming">Gaming</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Image URL *</label>
+              <input type="url" id="pImage" required placeholder="https://images.unsplash.com/...">
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Short Description</label>
+              <textarea id="pDesc" placeholder="Brief product description..."></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" onclick="closeProductModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       DEFAULT DATA (same structure as client page)
+       ===================================================== */
+    const DEFAULT_PRODUCTS = [
+      { id:1, name:'MacBook Pro 16" M3 Pro', category:'laptops', brand:'apple', sub:'macbook', price:2499, oldPrice:2799, rating:4.9, image:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&h=400&fit=crop', badge:'New', desc:'Powerful M3 Pro chip, Liquid Retina XDR display.' },
+      { id:2, name:'MacBook Air 15" M3', category:'laptops', brand:'apple', sub:'macbook', price:1299, oldPrice:null, rating:4.8, image:'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&h=400&fit=crop', badge:null, desc:'Ultra-thin, all-day battery, M3 performance.' },
+      { id:3, name:'iPhone 16 Pro Max 256GB', category:'phones', brand:'apple', sub:'iphone', price:1199, oldPrice:1299, rating:4.8, image:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&h=400&fit=crop', badge:'Hot', desc:'A18 Pro chip, titanium design, advanced camera.' },
+      { id:4, name:'iPhone 15', category:'phones', brand:'apple', sub:'iphone', price:799, oldPrice:899, rating:4.7, image:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&h=400&fit=crop', badge:'Sale', desc:'A16 Bionic, Dynamic Island, great battery life.' },
+      { id:5, name:'iPad Pro 12.9" M2', category:'tablets', brand:'apple', sub:'ipad', price:1099, oldPrice:null, rating:4.8, image:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&h=400&fit=crop', badge:'New', desc:'M2 chip, Liquid Retina XDR, Apple Pencil support.' },
+      { id:6, name:'Dell XPS 15 OLED', category:'laptops', brand:'dell', sub:'', price:1899, oldPrice:2099, rating:4.6, image:'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&h=400&fit=crop', badge:'Sale', desc:'OLED 3.5K display, Intel Core Ultra, premium build.' },
+      { id:7, name:'ASUS ROG Strix G16', category:'laptops', brand:'asus', sub:'gaming', price:1599, oldPrice:1799, rating:4.5, image:'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&h=400&fit=crop', badge:'Gaming', desc:'Intel Core i9, RTX 4070, 240Hz display.' },
+      { id:8, name:'Sony WH-1000XM5', category:'accessories', brand:'sony', sub:'headphones', price:349, oldPrice:399, rating:4.9, image:'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=400&fit=crop', badge:null, desc:'Industry-leading noise cancellation.' },
+      { id:9, name:'Logitech MX Master 3S', category:'accessories', brand:'logitech', sub:'mice', price:99, oldPrice:null, rating:4.8, image:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&h=400&fit=crop', badge:null, desc:'Ergonomic productivity mouse.' },
+      { id:10, name:'Samsung Galaxy S24 Ultra', category:'phones', brand:'samsung', sub:'', price:1299, oldPrice:null, rating:4.7, image:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500&h=400&fit=crop', badge:null, desc:'S Pen, 200MP camera, AI features.' },
+      { id:11, name:'Custom Gaming Desktop RTX 4070', category:'desktop', brand:'custom', sub:'pcs', price:1499, oldPrice:null, rating:4.6, image:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500&h=400&fit=crop', badge:'Hot', desc:'High-performance prebuilt gaming PC.' },
+      { id:12, name:'Samsung 500L French Door Fridge', category:'appliances', brand:'samsung', sub:'fridge', price:1299, oldPrice:1499, rating:4.5, image:'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=500&h=400&fit=crop', badge:'Sale', desc:'Energy-efficient French door design.' }
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'laptops-brands', name: 'Laptops By Brands', route: '#laptops-brands', visible: true, order: 1 },
+      { id: 'apple', name: 'Apple', route: '#apple', visible: true, order: 2 },
+      { id: 'accessories', name: 'Accessories', route: '#accessories', visible: true, order: 3 },
+      { id: 'office', name: 'Office Components', route: '#office', visible: true, order: 4 },
+      { id: 'gaming', name: 'Gaming', route: '#gaming', visible: true, order: 5 },
+      { id: 'desktop', name: 'Desktop & Server', route: '#desktop', visible: true, order: 6 },
+      { id: 'gadgets', name: 'Gadgets', route: '#gadgets', visible: true, order: 7 },
+      { id: 'appliances', name: 'Home Appliance', route: '#appliances', visible: true, order: 8 },
+      { id: 'ai', name: 'Find with AI', route: '#ai', visible: true, order: 9 }
+    ];
+
+    const DEFAULT_ORDERS = [
+      { id: 'TN-1001', customer: 'Ram Sharma', items: 2, total: 1899, status: 'Delivered', date: '2026-11-20' },
+      { id: 'TN-1002', customer: 'Sita Thapa', items: 1, total: 1199, status: 'Shipped', date: '2026-11-22' },
+      { id: 'TN-1003', customer: 'Hari Poudel', items: 3, total: 2499, status: 'Processing', date: '2026-11-25' },
+      { id: 'TN-1004', customer: 'Maya Gurung', items: 1, total: 349, status: 'Pending', date: '2026-11-26' }
+    ];
+
+    /* =====================================================
+       STORAGE HELPERS (localStorage only – ready for API later)
+       ===================================================== */
+    function getProducts() {
+      const data = localStorage.getItem('tn_admin_products');
+      return data ? JSON.parse(data) : [...DEFAULT_PRODUCTS];
+    }
+    function saveProducts(list) {
+      localStorage.setItem('tn_admin_products', JSON.stringify(list));
+    }
+    function getCategories() {
+      const data = localStorage.getItem('tn_admin_categories');
+      return data ? JSON.parse(data) : [...DEFAULT_CATEGORIES];
+    }
+    function saveCategories(list) {
+      localStorage.setItem('tn_admin_categories', JSON.stringify(list));
+    }
+    function getDeals() {
+      const data = localStorage.getItem('tn_admin_deals');
+      return data ? JSON.parse(data) : {
+        title: 'BLACK FRIDAY DEALS',
+        badge: 'GET UP TO 20% OFF On Selected Gadgets & Accessories',
+        save: 'SAVE UP TO RS. 50,000',
+        endDate: '',
+        enabled: true
+      };
+    }
+    function saveDealsData(obj) {
+      localStorage.setItem('tn_admin_deals', JSON.stringify(obj));
+    }
+    function getSettings() {
+      const data = localStorage.getItem('tn_admin_settings');
+      return data ? JSON.parse(data) : {
+        storeName: 'TechNova Pvt. Ltd.',
+        currency: '$',
+        email: 'support@technova.com',
+        phone: '+977-1-XXXXXXX'
+      };
+    }
+    function saveSettingsData(obj) {
+      localStorage.setItem('tn_admin_settings', JSON.stringify(obj));
+    }
+
+    /* =====================================================
+       AUTH (frontend only)
+       ===================================================== */
+    function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      // Simple demo credentials – replace with your real Django auth later
+      if (user === 'admin' && pass === 'admin123') {
+        sessionStorage.setItem('tn_admin_logged', '1');
+        showApp();
+      } else {
+        alert('Invalid credentials.\nUse: admin / admin123');
+      }
+      return false;
+    }
+    function logout() {
+      sessionStorage.removeItem('tn_admin_logged');
+      document.getElementById('adminApp').style.display = 'none';
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('loginForm').reset();
+    }
+    function showApp() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminApp').style.display = 'block';
+      switchSection('dashboard');
+      refreshAll();
+    }
+
+    /* =====================================================
+       NAVIGATION
+       ===================================================== */
+    const sectionTitles = {
+      dashboard: 'Dashboard',
+      products: 'Products',
+      categories: 'Categories',
+      deals: 'Deals & Promos',
+      orders: 'Orders',
+      settings: 'Settings'
+    };
+
+    function switchSection(name) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      document.getElementById('section-' + name).classList.add('active');
+      document.querySelector(`.nav-link[data-section="${name}"]`).classList.add('active');
+      document.getElementById('pageTitle').textContent = sectionTitles[name] || name;
+
+      if (name === 'products') renderProductsTable();
+      if (name === 'categories') renderCategoriesTable();
+      if (name === 'deals') loadDealsForm();
+      if (name === 'orders') renderOrdersTable();
+      if (name === 'settings') loadSettingsForm();
+      if (name === 'dashboard') refreshDashboard();
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', () => switchSection(link.dataset.section));
+    });
+
+    /* =====================================================
+       DASHBOARD
+       ===================================================== */
+    function refreshDashboard() {
+      const products = getProducts();
+      const cats = getCategories();
+      const deals = getDeals();
+      document.getElementById('statProducts').textContent = products.length;
+      document.getElementById('statCategories').textContent = cats.length;
+      document.getElementById('statOrders').textContent = DEFAULT_ORDERS.length;
+      document.getElementById('statDeals').textContent = deals.enabled ? 1 : 0;
+
+      const tbody = document.getElementById('recentProductsTable');
+      tbody.innerHTML = products.slice(0, 5).map(p => `
+        <tr>
+          <td><img src="${p.image}" class="product-thumb" alt=""></td>
+          <td>${p.name}</td>
+          <td>${p.brand}</td>
+          <td>$${p.price}</td>
+          <td>${p.badge ? `<span class="badge badge-${p.badge.toLowerCase()}">${p.badge}</span>` : '—'}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* =====================================================
+       PRODUCTS CRUD
+       ===================================================== */
+    function renderProductsTable() {
+      const q = (document.getElementById('productSearch')?.value || '').toLowerCase();
+      let list = getProducts();
+      if (q) {
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q)
+        );
+      }
+      const tbody = document.getElementById('productsTable');
+      const empty = document.getElementById('productsEmpty');
+      if (list.length === 0) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      tbody.innerHTML = list.map(p => `
+        <tr>
+          <td><img src="${p.image}" class="product-thumb" alt="" onerror="this.src='https://via.placeholder.com/48'"></td>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.category}</td>
+          <td>${p.brand}</td>
+          <td>$${p.price}${p.oldPrice ? ` <small style="color:#94a3b8;text-decoration:line-through;">$${p.oldPrice}</small>` : ''}</td>
+          <td>${p.badge ? `<span class="badge badge-${p.badge.toLowerCase()}">${p.badge}</span>` : '—'}</td>
+          <td>
+            <div class="actions">
+              <button class="edit-btn" onclick="editProduct(${p.id})">Edit</button>
+              <button class="del-btn" onclick="deleteProduct(${p.id})">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openProductModal(id = null) {
+      document.getElementById('productForm').reset();
+      document.getElementById('productId').value = '';
+      document.getElementById('modalTitle').textContent = 'Add Product';
+      if (id) {
+        const p = getProducts().find(x => x.id === id);
+        if (p) {
+          document.getElementById('modalTitle').textContent = 'Edit Product';
+          document.getElementById('productId').value = p.id;
+          document.getElementById('pName').value = p.name;
+          document.getElementById('pBrand').value = p.brand;
+          document.getElementById('pCategory').value = p.category;
+          document.getElementById('pSub').value = p.sub || '';
+          document.getElementById('pPrice').value = p.price;
+          document.getElementById('pOldPrice').value = p.oldPrice || '';
+          document.getElementById('pRating').value = p.rating;
+          document.getElementById('pBadge').value = p.badge || '';
+          document.getElementById('pImage').value = p.image;
+          document.getElementById('pDesc').value = p.desc || '';
+        }
+      }
+      document.getElementById('productModal').classList.add('show');
+    }
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('show');
+    }
+    function editProduct(id) { openProductModal(id); }
+
+    function saveProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('productId').value;
+      const list = getProducts();
+      const obj = {
+        id: id ? parseInt(id) : (list.length ? Math.max(...list.map(p => p.id)) + 1 : 1),
+        name: document.getElementById('pName').value.trim(),
+        brand: document.getElementById('pBrand').value.trim().toLowerCase(),
+        category: document.getElementById('pCategory').value,
+        sub: document.getElementById('pSub').value.trim().toLowerCase(),
+        price: parseFloat(document.getElementById('pPrice').value),
+        oldPrice: document.getElementById('pOldPrice').value ? parseFloat(document.getElementById('pOldPrice').value) : null,
+        rating: parseFloat(document.getElementById('pRating').value) || 4.5,
+        badge: document.getElementById('pBadge').value || null,
+        image: document.getElementById('pImage').value.trim(),
+        desc: document.getElementById('pDesc').value.trim()
+      };
+      if (id) {
+        const idx = list.findIndex(p => p.id === parseInt(id));
+        if (idx > -1) list[idx] = obj;
+      } else {
+        list.push(obj);
+      }
+      saveProducts(list);
+      closeProductModal();
+      renderProductsTable();
+      refreshDashboard();
+      return false;
+    }
+
+    function deleteProduct(id) {
+      if (!confirm('Delete this product?')) return;
+      const list = getProducts().filter(p => p.id !== id);
+      saveProducts(list);
+      renderProductsTable();
+      refreshDashboard();
+    }
+
+    /* =====================================================
+       CATEGORIES
+       ===================================================== */
+    function renderCategoriesTable() {
+      const list = getCategories().sort((a,b) => a.order - b.order);
+      document.getElementById('categoriesTable').innerHTML = list.map(c => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td><code>${c.route}</code></td>
+          <td>
+            <div class="toggle ${c.visible ? 'on' : ''}" data-id="${c.id}" onclick="toggleCategory(this)"></div>
+          </td>
+          <td>${c.order}</td>
+        </tr>
+      `).join('');
+    }
+    function toggleCategory(el) {
+      el.classList.toggle('on');
+      const id = el.dataset.id;
+      const list = getCategories();
+      const cat = list.find(c => c.id === id);
+      if (cat) {
+        cat.visible = el.classList.contains('on');
+        saveCategories(list);
+      }
+    }
+
+    /* =====================================================
+       DEALS
+       ===================================================== */
+    function loadDealsForm() {
+      const d = getDeals();
+      document.getElementById('dealTitle').value = d.title;
+      document.getElementById('dealBadge').value = d.badge;
+      document.getElementById('dealSave').value = d.save;
+      document.getElementById('dealEndDate').value = d.endDate || '';
+      const toggle = document.getElementById('dealToggle');
+      toggle.classList.toggle('on', d.enabled);
+      document.getElementById('dealToggleLabel').textContent = d.enabled ? 'Enabled' : 'Disabled';
+      toggle.onclick = function() {
+        this.classList.toggle('on');
+        document.getElementById('dealToggleLabel').textContent = this.classList.contains('on') ? 'Enabled' : 'Disabled';
+      };
+    }
+    function saveDeals() {
+      const obj = {
+        title: document.getElementById('dealTitle').value.trim(),
+        badge: document.getElementById('dealBadge').value.trim(),
+        save: document.getElementById('dealSave').value.trim(),
+        endDate: document.getElementById('dealEndDate').value,
+        enabled: document.getElementById('dealToggle').classList.contains('on')
+      };
+      saveDealsData(obj);
+      alert('Promo settings saved (localStorage).\nConnect to your backend later to apply them on the live site.');
+      refreshDashboard();
+    }
+
+    /* =====================================================
+       ORDERS (mock)
+       ===================================================== */
+    function renderOrdersTable() {
+      document.getElementById('ordersTable').innerHTML = DEFAULT_ORDERS.map(o => `
+        <tr>
+          <td><strong>${o.id}</strong></td>
+          <td>${o.customer}</td>
+          <td>${o.items}</td>
+          <td>$${o.total}</td>
+          <td><span class="badge" style="background:#e0e7ff;color:#4338ca;">${o.status}</span></td>
+          <td>${o.date}</td>
+        </tr>
+      `).join('');
+    }
+
+    /* =====================================================
+       SETTINGS
+       ===================================================== */
+    function loadSettingsForm() {
+      const s = getSettings();
+      document.getElementById('settingStoreName').value = s.storeName;
+      document.getElementById('settingCurrency').value = s.currency;
+      document.getElementById('settingEmail').value = s.email;
+      document.getElementById('settingPhone').value = s.phone;
+    }
+    function saveSettings() {
+      const obj = {
+        storeName: document.getElementById('settingStoreName').value.trim(),
+        currency: document.getElementById('settingCurrency').value.trim(),
+        email: document.getElementById('settingEmail').value.trim(),
+        phone: document.getElementById('settingPhone').value.trim()
+      };
+      saveSettingsData(obj);
+      alert('Settings saved (localStorage).');
+    }
+
+    /* =====================================================
+       EXPORT / IMPORT / RESET
+       ===================================================== */
+    function exportData() {
+      const data = {
+        products: getProducts(),
+        categories: getCategories(),
+        deals: getDeals(),
+        settings: getSettings(),
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'technova-admin-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.products) saveProducts(data.products);
+          if (data.categories) saveCategories(data.categories);
+          if (data.deals) saveDealsData(data.deals);
+          if (data.settings) saveSettingsData(data.settings);
+          alert('Data imported successfully!');
+          refreshAll();
+        } catch (err) {
+          alert('Invalid JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+    function resetData() {
+      if (!confirm('Reset all products, categories and deals to default? This cannot be undone.')) return;
+      localStorage.removeItem('tn_admin_products');
+      localStorage.removeItem('tn_admin_categories');
+      localStorage.removeItem('tn_admin_deals');
+      localStorage.removeItem('tn_admin_settings');
+      alert('Reset complete.');
+      refreshAll();
+    }
+
+    function refreshAll() {
+      refreshDashboard();
+      renderProductsTable();
+      renderCategoriesTable();
+      loadDealsForm();
+      renderOrdersTable();
+      loadSettingsForm();
+    }
+
+    /* =====================================================
+       INIT
+       ===================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      if (sessionStorage.getItem('tn_admin_logged') === '1') {
+        showApp();
+      }
+      // Close modal on overlay click
+      document.getElementById('productModal').addEventListener('click', e => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+    });
+  </script>
+</body>
+</html>

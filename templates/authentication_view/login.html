@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | TechNova</title>
+  <style>
+    :root {
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --dark: #0f172a;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f1f5f9;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Top simple header */
+    .simple-header {
+      background: white;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 16px 0;
+    }
+    .simple-header .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .logo span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      display: block;
+      margin-top: -3px;
+    }
+    .back-link {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      font-weight: 500;
+    }
+    .back-link:hover { color: var(--primary); }
+
+    /* Main */
+    .auth-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .auth-card {
+      background: white;
+      width: 100%;
+      max-width: 440px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 40px 36px;
+    }
+    .auth-card h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .auth-card .subtitle {
+      text-align: center;
+      color: var(--gray-600);
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--dark);
+    }
+    .form-group input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+    .form-group .error {
+      color: #dc2626;
+      font-size: 0.82rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .remember-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+    .remember-row label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--gray-600);
+    }
+    .forgot {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .forgot:hover { text-decoration: underline; }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 28px 0;
+      color: var(--gray-400);
+      font-size: 0.85rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--gray-200);
+    }
+
+    .switch-auth {
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--gray-600);
+    }
+    .switch-auth a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .switch-auth a:hover { text-decoration: underline; }
+
+    .success-msg {
+      display: none;
+      background: #dcfce7;
+      color: #166534;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 480px) {
+      .auth-card { padding: 30px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="simple-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        TechNova
+        <span>Pvt. Ltd.</span>
+      </a>
+      <a href="index.html" class="back-link">← Back to Store</a>
+    </div>
+  </header>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Login to your TechNova account</p>
+
+      <div class="success-msg" id="successMsg">
+        Login successful! Redirecting...
+      </div>
+
+      <form id="loginForm" method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="username">username</label>
+          <input type="text" name="username" id="email" placeholder="krijan" required />
+          <div class="error" id="emailError">Please enter a valid username</div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password" placeholder="Enter your password" required minlength="6" />
+          <div class="error" id="passwordError">Password must be at least 6 characters</div>
+        </div>
+
+        <div class="remember-row">
+          <label>
+            <input type="checkbox" id="remember" />
+            Remember me
+          </label>
+          <a href="#" class="forgot">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <div class="divider">or</div>
+
+      <p class="switch-auth">
+        Don't have an account?
+        <a href="{% url 'register' %}">Create Account</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+   
+  </script>
+</body>
+</html>

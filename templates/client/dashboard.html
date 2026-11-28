@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechNova | Premium Electronics Store</title>
+  <style>
+    :root {
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --dark: #0f172a;
+      --gray-800: #1e293b;
+      --gray-600: #475569;
+      --gray-400: #94a3b8;
+      --gray-200: #e2e8f0;
+      --gray-100: #f1f5f9;
+      --white: #ffffff;
+      --radius: 10px;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button, input { font-family: inherit; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========== TOP HEADER ========== */
+    .top-header {
+      background: white;
+      border-bottom: 1px solid var(--gray-200);
+      padding: 14px 0;
+    }
+    .top-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .logo span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      display: block;
+      margin-top: -4px;
+    }
+    .search-box {
+      flex: 1;
+      max-width: 520px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px 50px 12px 18px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-box button {
+      position: absolute;
+      right: 5px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-600);
+    }
+    .top-actions a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .top-actions a:hover { color: var(--primary); }
+    .cart-link { position: relative; }
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.7rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    /* ========== MAIN NAV ========== */
+    .main-nav {
+      background: var(--dark);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      height: 52px;
+    }
+    .nav-list {
+      display: flex;
+      width: 100%;
+    }
+    .nav-item {
+      position: relative;
+    }
+    .nav-item > a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 18px;
+      height: 52px;
+      color: white;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .nav-item > a:hover,
+    .nav-item.active > a {
+      background: rgba(255,255,255,0.08);
+    }
+    /* Click-based dropdown (no hover) */
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 220px;
+      box-shadow: var(--shadow);
+      border-radius: 0 0 8px 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s;
+      z-index: 100;
+    }
+    .nav-item.open .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .dropdown a {
+      display: block;
+      padding: 11px 18px;
+      color: var(--gray-800);
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--gray-100);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+    .dropdown a:hover {
+      background: var(--gray-100);
+      color: var(--primary);
+    }
+    .dropdown a:last-child { border-bottom: none; }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 30px 0 40px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+    }
+    .hero-banner {
+      background: linear-gradient(90deg, #1e293b, #0f172a);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+      color: white;
+    }
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=1200&h=600&fit=crop') center/cover;
+      opacity: 0.35;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+    }
+    .hero-content h2 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .hero-content h2 span { color: #f43f5e; }
+    .hero-content p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+    .hero-content .save {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #f43f5e;
+      margin-bottom: 20px;
+    }
+    .hero-btns { display: flex; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .btn-outline-white {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+    .btn-outline-white:hover {
+      background: white;
+      color: var(--dark);
+    }
+
+    /* Countdown Card */
+    .deal-card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .deal-card h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .deal-card h3 span { color: #f59e0b; }
+    .deal-card .limited {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+    .deal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      color: #b45309;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .countdown-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      margin-bottom: 10px;
+    }
+    .countdown {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .countdown-item {
+      background: var(--gray-100);
+      border-radius: 10px;
+      padding: 12px 8px;
+      text-align: center;
+      min-width: 60px;
+    }
+    .countdown-item .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      display: block;
+    }
+    .countdown-item .label {
+      font-size: 0.7rem;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .deal-products {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .deal-products img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: var(--gray-100);
+    }
+
+    /* ========== AI SECTION ========== */
+    .ai-section {
+      background: white;
+      padding: 40px 0;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .ai-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      background: linear-gradient(90deg, #f0f9ff, #e0f2fe);
+      border-radius: 16px;
+      padding: 30px 40px;
+    }
+    .ai-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .ai-illustration {
+      width: 90px;
+      height: 90px;
+      background: #bae6fd;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .ai-text h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .ai-text .tag {
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .ai-text p {
+      color: var(--gray-600);
+      font-size: 0.95rem;
+    }
+    .btn-outline {
+      background: white;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      padding: 12px 28px;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ========== CATEGORIES / SECTIONS ========== */
+    .section {
+      padding: 50px 0;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .view-all {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 18px;
+    }
+    .category-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+    .category-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+    .category-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* ========== PRODUCTS ========== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.25s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+    .product-img {
+      height: 200px;
+      background: var(--gray-100);
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .product-body {
+      padding: 18px;
+    }
+    .product-cat {
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .product-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 6px 0 8px;
+      line-height: 1.3;
+      height: 42px;
+      overflow: hidden;
+    }
+    .product-rating {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      margin-bottom: 12px;
+    }
+    .product-rating .stars { color: #f59e0b; }
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .old-price {
+      font-size: 0.9rem;
+      color: var(--gray-400);
+      text-decoration: line-through;
+      margin-left: 6px;
+    }
+    .add-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .add-btn:hover { background: var(--primary-dark); }
+
+    /* ========== CATEGORY PAGE STYLES ========== */
+    .page-section {
+      display: none;
+      min-height: 60vh;
+    }
+    .page-section.active {
+      display: block;
+    }
+    .category-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      padding: 40px 0;
+      margin-bottom: 30px;
+    }
+    .category-hero h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .category-hero p {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      max-width: 600px;
+    }
+    .filter-bar {
+      background: white;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .filter-bar label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+    .filter-bar select,
+    .filter-bar input {
+      padding: 8px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .filter-bar select:focus,
+    .filter-bar input:focus {
+      border-color: var(--primary);
+    }
+    .subcategory-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .sub-tab {
+      padding: 8px 18px;
+      border-radius: 20px;
+      background: white;
+      border: 1.5px solid var(--gray-200);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sub-tab:hover,
+    .sub-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--gray-600);
+    }
+    .empty-state .icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    .breadcrumb {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a {
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: var(--dark);
+      color: var(--gray-400);
+      padding: 50px 0 25px;
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 35px;
+    }
+    .footer h4 {
+      color: white;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+    .footer ul li { margin-bottom: 9px; }
+    .footer a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 22px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-banner { height: 320px; }
+      .ai-box { flex-direction: column; text-align: center; }
+      .top-actions span { display: none; }
+      .nav-list { overflow-x: auto; }
+      .nav-item > a { padding: 0 14px; white-space: nowrap; }
+    }
+    @media (max-width: 600px) {
+      .top-header-inner { flex-wrap: wrap; }
+      .search-box { order: 3; max-width: 100%; width: 100%; }
+      .hero-content h2 { font-size: 1.9rem; }
+      .category-hero h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== TOP HEADER ========== -->
+  <div class="top-header">
+    <div class="container top-header-inner">
+      <a href="#home" class="logo" data-route="home">
+        TechNova
+        <span>Pvt. Ltd.</span>
+      </a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Enter keyword to search Laptops, Phones, Gadgets..." />
+        <button onclick="handleSearch()">🔍</button>
+      </div>
+
+      <div class="top-actions">
+        <a href="#">⚖ Compare</a>
+        <a href="#" class="cart-link">
+          🛒 Shopping cart
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+        <a href="#">♡ My Wish List</a>
+        
+        <a href="{% url 'logout' %}"> Log out</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MAIN NAVIGATION ========== -->
+  <nav class="main-nav">
+    <div class="container nav-inner">
+      <ul class="nav-list">
+        <!-- Laptops By Brands -->
+        <li class="nav-item" data-dropdown>
+          <a href="#laptops-brands">Laptops By Brands ▾</a>
+          <div class="dropdown">
+            <a href="#apple" data-route="apple">Apple</a>
+            <a href="#dell" data-route="dell">Dell</a>
+            <a href="#hp" data-route="hp">HP</a>
+            <a href="#lenovo" data-route="lenovo">Lenovo</a>
+            <a href="#asus" data-route="asus">ASUS</a>
+            <a href="#acer" data-route="acer">Acer</a>
+            <a href="#msi" data-route="msi">MSI</a>
+          </div>
+        </li>
+
+        <!-- Apple -->
+        <li class="nav-item" data-dropdown>
+          <a href="#apple">Apple ▾</a>
+          <div class="dropdown">
+            <a href="#apple-macbook" data-route="apple-macbook">MacBook</a>
+            <a href="#apple-iphone" data-route="apple-iphone">iPhone</a>
+            <a href="#apple-ipad" data-route="apple-ipad">iPad</a>
+            <a href="#apple-watch" data-route="apple-watch">Apple Watch</a>
+            <a href="#apple-accessories" data-route="apple-accessories">Apple Accessories</a>
+          </div>
+        </li>
+
+        <!-- Accessories -->
+        <li class="nav-item" data-dropdown>
+          <a href="#accessories">Accessories ▾</a>
+          <div class="dropdown">
+            <a href="#accessories-headphones" data-route="accessories-headphones">Headphones</a>
+            <a href="#accessories-keyboards" data-route="accessories-keyboards">Keyboards</a>
+            <a href="#accessories-mice" data-route="accessories-mice">Mouse</a>
+            <a href="#accessories-chargers" data-route="accessories-chargers">Chargers</a>
+          </div>
+        </li>
+
+        <!-- Office Components -->
+        <li class="nav-item" data-dropdown>
+          <a href="#office">Office Components ▾</a>
+          <div class="dropdown">
+            <a href="#office-monitors" data-route="office-monitors">Monitors</a>
+            <a href="#office-printers" data-route="office-printers">Printers</a>
+            <a href="#office-webcams" data-route="office-webcams">Webcams</a>
+          </div>
+        </li>
+
+        <!-- Gaming -->
+        <li class="nav-item" data-dropdown>
+          <a href="#gaming">Gaming ▾</a>
+          <div class="dropdown">
+            <a href="#gaming-laptops" data-route="gaming-laptops">Gaming Laptops</a>
+            <a href="#gaming-graphics" data-route="gaming-graphics">Graphics Cards</a>
+            <a href="#gaming-chairs" data-route="gaming-chairs">Gaming Chairs</a>
+            <a href="#gaming-mice" data-route="gaming-mice">Gaming Mice & Keyboards</a>
+          </div>
+        </li>
+
+        <!-- Desktop & Server -->
+        <li class="nav-item" data-dropdown>
+          <a href="#desktop">Desktop & Server ▾</a>
+          <div class="dropdown">
+            <a href="#desktop-pcs" data-route="desktop-pcs">Desktop PCs</a>
+            <a href="#desktop-servers" data-route="desktop-servers">Servers</a>
+            <a href="#desktop-workstations" data-route="desktop-workstations">Workstations</a>
+          </div>
+        </li>
+
+        <!-- Gadgets -->
+        <li class="nav-item">
+          <a href="#gadgets" data-route="gadgets">Gadgets</a>
+        </li>
+
+        <!-- Home Appliance -->
+        <li class="nav-item" data-dropdown>
+          <a href="#appliances">Home Appliance ▾</a>
+          <div class="dropdown">
+            <a href="#appliances-fridge" data-route="appliances-fridge">Refrigerators</a>
+            <a href="#appliances-washer" data-route="appliances-washer">Washing Machines</a>
+            <a href="#appliances-ac" data-route="appliances-ac">Air Conditioners</a>
+          </div>
+        </li>
+
+        <!-- Find with AI -->
+        <li class="nav-item">
+          <a href="#ai" data-route="ai" style="color:#fbbf24;">✦ Find with AI</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== HOME PAGE ===================== -->
+  <div id="page-home" class="page-section active">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-banner">
+            <div class="hero-content">
+              <h2>BLACK <span>FRIDAY</span></h2>
+              <p>Big Savings on Top Laptops</p>
+              <div class="save">SAVE UP TO RS. 50,000</div>
+              <p style="margin-bottom:24px;opacity:0.85;">Performance, productivity and gaming — all on deal.</p>
+              <div class="hero-btns">
+                <a href="#laptops-brands" class="btn btn-primary" data-route="laptops-brands">Shop Laptops</a>
+                <a href="#gadgets" class="btn btn-outline-white" data-route="gadgets">View All Deals</a>
+              </div>
+            </div>
+          </div>
+          <div class="deal-card">
+            <div>
+              <h3>BLACK <span>FRIDAY DEALS</span></h3>
+              <p class="limited">Limited-Time Offers.</p>
+              <div class="deal-badge">🏷 GET UP TO 20% OFF On Selected Gadgets & Accessories</div>
+              <div class="countdown-title">BLACK FRIDAY DEALS ENDS IN</div>
+              <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                  <span class="num" id="days">00</span>
+                  <span class="label">Days</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="num" id="hours">00</span>
+                  <span class="label">Hrs</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="num" id="mins">00</span>
+                  <span class="label">Min</span>
+                </div>
+                <div class="countdown-item">
+                  <span class="num" id="secs">00</span>
+                  <span class="label">Sec</span>
+                </div>
+              </div>
+            </div>
+            <div class="deal-products">
+              <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=150&h=150&fit=crop" alt="Laptop">
+              <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=150&h=150&fit=crop" alt="Phone">
+              <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=150&h=150&fit=crop" alt="Headphone">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI SECTION (also reachable via #ai) -->
+    <section class="ai-section" id="ai-section">
+      <div class="container">
+        <div class="ai-box">
+          <div class="ai-left">
+            <div class="ai-illustration">🤖</div>
+            <div class="ai-text">
+              <div class="tag">✦ AI-Powered</div>
+              <h3>Find your Laptop in 60 seconds</h3>
+              <p>Answer a few questions and get the perfect laptop recommendation instantly.</p>
+            </div>
+          </div>
+          <a href="#ai" class="btn btn-outline" data-route="ai">Show My Match →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Shop by Category</h2>
+          <a href="#gadgets" class="view-all" data-route="gadgets">View All →</a>
+        </div>
+        <div class="category-grid">
+          <div class="category-card" data-route="laptops-brands">
+            <div class="category-icon">💻</div>
+            <h4>Laptops</h4>
+          </div>
+          <div class="category-card" data-route="apple-iphone">
+            <div class="category-icon">📱</div>
+            <h4>Smartphones</h4>
+          </div>
+          <div class="category-card" data-route="apple-ipad">
+            <div class="category-icon">📟</div>
+            <h4>Tablets</h4>
+          </div>
+          <div class="category-card" data-route="accessories">
+            <div class="category-icon">🎧</div>
+            <h4>Accessories</h4>
+          </div>
+          <div class="category-card" data-route="gaming">
+            <div class="category-icon">🎮</div>
+            <h4>Gaming</h4>
+          </div>
+          <div class="category-card" data-route="apple-watch">
+            <div class="category-icon">⌚</div>
+            <h4>Wearables</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured Products</h2>
+          <a href="#gadgets" class="view-all" data-route="gadgets">View All →</a>
+        </div>
+        <div class="products-grid" id="featuredProducts"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== CATEGORY PAGES (dynamically filled) ===================== -->
+  <div id="page-category" class="page-section">
+    <div class="category-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home" data-route="home">Home</a> / <span id="catBreadcrumb">Category</span>
+        </div>
+        <h1 id="catTitle">Category</h1>
+        <p id="catDesc">Browse our selection of premium products.</p>
+      </div>
+    </div>
+    <div class="container" style="padding-bottom:50px;">
+      <div class="subcategory-tabs" id="subTabs"></div>
+      <div class="filter-bar">
+        <label>Sort by:</label>
+        <select id="sortSelect" onchange="applyFilters()">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+        <label style="margin-left:12px;">Search:</label>
+        <input type="text" id="catSearch" placeholder="Search in this category..." oninput="applyFilters()">
+      </div>
+      <div class="products-grid" id="categoryProducts"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="icon">🔍</div>
+        <h3>No products found</h3>
+        <p>Try adjusting your filters or search terms.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== AI PAGE ===================== -->
+  <div id="page-ai" class="page-section">
+    <div class="category-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="#home" data-route="home">Home</a> / <span>AI Laptop Finder</span>
+        </div>
+        <h1>✦ Find Your Perfect Laptop</h1>
+        <p>Answer a few quick questions and our AI will recommend the best laptop for your needs.</p>
+      </div>
+    </div>
+    <div class="container" style="padding:40px 20px 60px;">
+      <div class="ai-box" style="flex-direction:column;align-items:stretch;gap:24px;">
+        <div>
+          <label style="font-weight:600;display:block;margin-bottom:8px;">What will you mainly use the laptop for?</label>
+          <select id="aiUse" style="width:100%;padding:12px;border-radius:8px;border:1.5px solid var(--gray-200);">
+            <option value="general">General / Everyday use</option>
+            <option value="student">Student / Office work</option>
+            <option value="gaming">Gaming</option>
+            <option value="creative">Creative work (Video, Design)</option>
+            <option value="programming">Programming / Development</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-weight:600;display:block;margin-bottom:8px;">Budget range (USD)</label>
+          <select id="aiBudget" style="width:100%;padding:12px;border-radius:8px;border:1.5px solid var(--gray-200);">
+            <option value="500">Under $800</option>
+            <option value="1200">$800 – $1,500</option>
+            <option value="2000">$1,500 – $2,500</option>
+            <option value="3000">Above $2,500</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-weight:600;display:block;margin-bottom:8px;">Preferred brand (optional)</label>
+          <select id="aiBrand" style="width:100%;padding:12px;border-radius:8px;border:1.5px solid var(--gray-200);">
+            <option value="">Any brand</option>
+            <option value="apple">Apple</option>
+            <option value="dell">Dell</option>
+            <option value="hp">HP</option>
+            <option value="lenovo">Lenovo</option>
+            <option value="asus">ASUS</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" style="align-self:flex-start;" onclick="runAIRecommendation()">Show My Match →</button>
+        <div id="aiResults" class="products-grid" style="margin-top:20px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>TechNova</h4>
+          <p>Your trusted destination for premium laptops, smartphones and electronics in Nepal.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#laptops-brands" data-route="laptops-brands">Laptops</a></li>
+            <li><a href="#apple-iphone" data-route="apple-iphone">Smartphones</a></li>
+            <li><a href="#accessories" data-route="accessories">Accessories</a></li>
+            <li><a href="#gaming" data-route="gaming">Gaming</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Returns & Warranty</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Admin</h4>
+          <ul>
+            <li><a href="#">Admin Login</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 TechNova Pvt. Ltd. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================
+       PRODUCTS DATABASE (expanded for realistic categories)
+       ===================================================== */
+    const products = [
+      // Apple
+      { id:1, name:'MacBook Pro 16" M3 Pro', category:'laptops', brand:'apple', sub:'macbook', price:2499, oldPrice:2799, rating:4.9, image:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&h=400&fit=crop', badge:'New', desc:'Powerful M3 Pro chip, Liquid Retina XDR display.' },
+      { id:2, name:'MacBook Air 15" M3', category:'laptops', brand:'apple', sub:'macbook', price:1299, oldPrice:null, rating:4.8, image:'https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=500&h=400&fit=crop', badge:null, desc:'Ultra-thin, all-day battery, M3 performance.' },
+      { id:3, name:'iPhone 16 Pro Max 256GB', category:'phones', brand:'apple', sub:'iphone', price:1199, oldPrice:1299, rating:4.8, image:'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&h=400&fit=crop', badge:'Hot', desc:'A18 Pro chip, titanium design, advanced camera.' },
+      { id:4, name:'iPhone 15', category:'phones', brand:'apple', sub:'iphone', price:799, oldPrice:899, rating:4.7, image:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500&h=400&fit=crop', badge:'Sale', desc:'A16 Bionic, Dynamic Island, great battery life.' },
+      { id:5, name:'iPad Pro 12.9" M2', category:'tablets', brand:'apple', sub:'ipad', price:1099, oldPrice:null, rating:4.8, image:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&h=400&fit=crop', badge:'New', desc:'M2 chip, Liquid Retina XDR, Apple Pencil support.' },
+      { id:6, name:'iPad Air', category:'tablets', brand:'apple', sub:'ipad', price:599, oldPrice:null, rating:4.6, image:'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=500&h=400&fit=crop', badge:null, desc:'M1 power in a slim, versatile design.' },
+      { id:7, name:'Apple Watch Ultra 2', category:'wearables', brand:'apple', sub:'watch', price:799, oldPrice:null, rating:4.7, image:'https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500&h=400&fit=crop', badge:null, desc:'Titanium case, precision dual-frequency GPS.' },
+      { id:8, name:'AirPods Pro (2nd gen)', category:'accessories', brand:'apple', sub:'accessories', price:249, oldPrice:279, rating:4.8, image:'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=500&h=400&fit=crop', badge:null, desc:'Active Noise Cancellation, Spatial Audio.' },
+
+      // Dell
+      { id:9, name:'Dell XPS 15 OLED', category:'laptops', brand:'dell', sub:'', price:1899, oldPrice:2099, rating:4.6, image:'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=500&h=400&fit=crop', badge:'Sale', desc:'OLED 3.5K display, Intel Core Ultra, premium build.' },
+      { id:10, name:'Dell Inspiron 16', category:'laptops', brand:'dell', sub:'', price:899, oldPrice:null, rating:4.3, image:'https://images.unsplash.com/photo-1588872657578-7efd1f1555cd?w=500&h=400&fit=crop', badge:null, desc:'Reliable everyday laptop with solid performance.' },
+
+      // HP
+      { id:11, name:'HP Spectre x360 14', category:'laptops', brand:'hp', sub:'', price:1499, oldPrice:1699, rating:4.5, image:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&h=400&fit=crop', badge:null, desc:'2-in-1 convertible, OLED touch, stylish design.' },
+      { id:12, name:'HP Pavilion Gaming 15', category:'laptops', brand:'hp', sub:'gaming', price:1099, oldPrice:1299, rating:4.4, image:'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&h=400&fit=crop', badge:'Gaming', desc:'RTX graphics, high-refresh display for gaming.' },
+
+      // Lenovo
+      { id:13, name:'Lenovo ThinkPad X1 Carbon', category:'laptops', brand:'lenovo', sub:'', price:1699, oldPrice:null, rating:4.7, image:'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=500&h=400&fit=crop', badge:null, desc:'Business ultraportable, legendary keyboard.' },
+      { id:14, name:'Lenovo Legion 5 Pro', category:'laptops', brand:'lenovo', sub:'gaming', price:1399, oldPrice:1599, rating:4.6, image:'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&h=400&fit=crop', badge:'Gaming', desc:'AMD Ryzen + RTX, high performance gaming.' },
+
+      // ASUS
+      { id:15, name:'ASUS ROG Strix G16', category:'laptops', brand:'asus', sub:'gaming', price:1599, oldPrice:1799, rating:4.5, image:'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&h=400&fit=crop', badge:'Gaming', desc:'Intel Core i9, RTX 4070, 240Hz display.' },
+      { id:16, name:'ASUS Zenbook 14 OLED', category:'laptops', brand:'asus', sub:'', price:999, oldPrice:null, rating:4.5, image:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&h=400&fit=crop', badge:null, desc:'Lightweight OLED ultraportable for productivity.' },
+
+      // Acer / MSI
+      { id:17, name:'Acer Swift 3', category:'laptops', brand:'acer', sub:'', price:699, oldPrice:799, rating:4.2, image:'https://images.unsplash.com/photo-1588872657578-7efd1f1555cd?w=500&h=400&fit=crop', badge:'Sale', desc:'Affordable thin-and-light for students.' },
+      { id:18, name:'MSI Stealth 16', category:'laptops', brand:'msi', sub:'gaming', price:1899, oldPrice:null, rating:4.6, image:'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=500&h=400&fit=crop', badge:'Gaming', desc:'Sleek gaming laptop with powerful specs.' },
+
+      // Accessories
+      { id:19, name:'Sony WH-1000XM5', category:'accessories', brand:'sony', sub:'headphones', price:349, oldPrice:399, rating:4.9, image:'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?w=500&h=400&fit=crop', badge:null, desc:'Industry-leading noise cancellation.' },
+      { id:20, name:'Logitech MX Master 3S', category:'accessories', brand:'logitech', sub:'mice', price:99, oldPrice:null, rating:4.8, image:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&h=400&fit=crop', badge:null, desc:'Ergonomic productivity mouse with MagSpeed.' },
+      { id:21, name:'Keychron K8 Pro', category:'accessories', brand:'keychron', sub:'keyboards', price:109, oldPrice:null, rating:4.7, image:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&h=400&fit=crop', badge:null, desc:'Wireless mechanical keyboard, hot-swappable.' },
+      { id:22, name:'Anker 737 Power Bank', category:'accessories', brand:'anker', sub:'chargers', price:129, oldPrice:149, rating:4.6, image:'https://images.unsplash.com/photo-1609091839311-b348d03cbb86?w=500&h=400&fit=crop', badge:null, desc:'140W high-capacity portable charger.' },
+
+      // Gaming extras
+      { id:23, name:'NVIDIA RTX 4070 Ti', category:'gaming', brand:'nvidia', sub:'graphics', price:799, oldPrice:null, rating:4.7, image:'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&h=400&fit=crop', badge:null, desc:'High-end graphics card for 1440p/4K gaming.' },
+      { id:24, name:'Secretlab Titan Evo', category:'gaming', brand:'secretlab', sub:'chairs', price:519, oldPrice:null, rating:4.8, image:'https://images.unsplash.com/photo-1598550476439-6847785fcea6?w=500&h=400&fit=crop', badge:null, desc:'Premium ergonomic gaming chair.' },
+      { id:25, name:'Razer DeathAdder V3', category:'gaming', brand:'razer', sub:'mice', price:69, oldPrice:null, rating:4.7, image:'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&h=400&fit=crop', badge:null, desc:'Lightweight esports mouse, Focus Pro sensor.' },
+
+      // Office
+      { id:26, name:'Dell UltraSharp 27" 4K', category:'office', brand:'dell', sub:'monitors', price:549, oldPrice:599, rating:4.7, image:'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&h=400&fit=crop', badge:null, desc:'Color-accurate 4K monitor for professionals.' },
+      { id:27, name:'HP LaserJet Pro', category:'office', brand:'hp', sub:'printers', price:299, oldPrice:null, rating:4.4, image:'https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=500&h=400&fit=crop', badge:null, desc:'Fast, reliable monochrome laser printer.' },
+      { id:28, name:'Logitech C920 HD Pro', category:'office', brand:'logitech', sub:'webcams', price:79, oldPrice:99, rating:4.5, image:'https://images.unsplash.com/photo-1587826080692-f439cd0b70da?w=500&h=400&fit=crop', badge:'Sale', desc:'Full HD webcam with stereo mics.' },
+
+      // Desktop & Server
+      { id:29, name:'Custom Gaming Desktop RTX 4070', category:'desktop', brand:'custom', sub:'pcs', price:1499, oldPrice:null, rating:4.6, image:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500&h=400&fit=crop', badge:'Hot', desc:'High-performance prebuilt gaming PC.' },
+      { id:30, name:'Dell PowerEdge R760', category:'desktop', brand:'dell', sub:'servers', price:4599, oldPrice:null, rating:4.5, image:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=500&h=400&fit=crop', badge:null, desc:'Enterprise-grade rack server.' },
+      { id:31, name:'HP Z2 G9 Workstation', category:'desktop', brand:'hp', sub:'workstations', price:2199, oldPrice:null, rating:4.6, image:'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=500&h=400&fit=crop', badge:null, desc:'Professional CAD / 3D workstation.' },
+
+      // Gadgets
+      { id:32, name:'Samsung Galaxy S24 Ultra', category:'phones', brand:'samsung', sub:'', price:1299, oldPrice:null, rating:4.7, image:'https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500&h=400&fit=crop', badge:null, desc:'S Pen, 200MP camera, AI features.' },
+      { id:33, name:'GoPro HERO12 Black', category:'gadgets', brand:'gopro', sub:'', price:399, oldPrice:449, rating:4.6, image:'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500&h=400&fit=crop', badge:'Sale', desc:'5.3K video, HyperSmooth 6.0 stabilization.' },
+      { id:34, name:'DJI Mini 4 Pro', category:'gadgets', brand:'dji', sub:'', price:759, oldPrice:null, rating:4.8, image:'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=500&h=400&fit=crop', badge:'New', desc:'Lightweight drone with omnidirectional sensing.' },
+
+      // Home Appliances
+      { id:35, name:'Samsung 500L French Door Fridge', category:'appliances', brand:'samsung', sub:'fridge', price:1299, oldPrice:1499, rating:4.5, image:'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?w=500&h=400&fit=crop', badge:'Sale', desc:'Energy-efficient, spacious French door design.' },
+      { id:36, name:'LG Front Load Washer 9kg', category:'appliances', brand:'lg', sub:'washer', price:699, oldPrice:null, rating:4.4, image:'https://images.unsplash.com/photo-1626806787461-74f1cfd5a1ce?w=500&h=400&fit=crop', badge:null, desc:'AI Direct Drive, steam cleaning.' },
+      { id:37, name:'Daikin 1.5 Ton Inverter AC', category:'appliances', brand:'daikin', sub:'ac', price:549, oldPrice:599, rating:4.6, image:'https://images.unsplash.com/photo-1631545806609-c2b555c1610e?w=500&h=400&fit=crop', badge:null, desc:'Quiet, energy-efficient cooling.' }
+    ];
+
+    /* =====================================================
+       CATEGORY CONFIGURATION
+       ===================================================== */
+    const categoryConfig = {
+      'home': { title: 'Home', showHome: true },
+      'ai': { title: 'AI Laptop Finder', showAI: true },
+
+      'laptops-brands': {
+        title: 'Laptops By Brands',
+        desc: 'Explore premium laptops from the world’s leading brands.',
+        filter: p => p.category === 'laptops',
+        subs: [
+          { id: 'apple', label: 'Apple' },
+          { id: 'dell', label: 'Dell' },
+          { id: 'hp', label: 'HP' },
+          { id: 'lenovo', label: 'Lenovo' },
+          { id: 'asus', label: 'ASUS' },
+          { id: 'acer', label: 'Acer' },
+          { id: 'msi', label: 'MSI' }
+        ]
+      },
+      'apple': {
+        title: 'Apple',
+        desc: 'MacBook, iPhone, iPad, Apple Watch and official accessories.',
+        filter: p => p.brand === 'apple',
+        subs: [
+          { id: 'macbook', label: 'MacBook' },
+          { id: 'iphone', label: 'iPhone' },
+          { id: 'ipad', label: 'iPad' },
+          { id: 'watch', label: 'Apple Watch' },
+          { id: 'accessories', label: 'Accessories' }
+        ]
+      },
+      'apple-macbook': {
+        title: 'MacBook',
+        desc: 'Powerful MacBooks for professionals and creatives.',
+        filter: p => p.brand === 'apple' && p.sub === 'macbook'
+      },
+      'apple-iphone': {
+        title: 'iPhone',
+        desc: 'Latest iPhones with cutting-edge cameras and performance.',
+        filter: p => p.brand === 'apple' && p.sub === 'iphone'
+      },
+      'apple-ipad': {
+        title: 'iPad',
+        desc: 'Versatile tablets for work, study and entertainment.',
+        filter: p => p.brand === 'apple' && p.sub === 'ipad'
+      },
+      'apple-watch': {
+        title: 'Apple Watch',
+        desc: 'Advanced health and fitness tracking on your wrist.',
+        filter: p => p.brand === 'apple' && p.sub === 'watch'
+      },
+      'apple-accessories': {
+        title: 'Apple Accessories',
+        desc: 'AirPods, chargers, cases and more.',
+        filter: p => p.brand === 'apple' && p.sub === 'accessories'
+      },
+
+      'dell': { title: 'Dell Laptops', desc: 'XPS, Inspiron and Latitude series.', filter: p => p.brand === 'dell' && p.category === 'laptops' },
+      'hp': { title: 'HP Laptops', desc: 'Spectre, Pavilion and Envy series.', filter: p => p.brand === 'hp' && p.category === 'laptops' },
+      'lenovo': { title: 'Lenovo Laptops', desc: 'ThinkPad, Yoga and Legion series.', filter: p => p.brand === 'lenovo' && p.category === 'laptops' },
+      'asus': { title: 'ASUS Laptops', desc: 'ROG, Zenbook and VivoBook series.', filter: p => p.brand === 'asus' && p.category === 'laptops' },
+      'acer': { title: 'Acer Laptops', desc: 'Swift, Aspire and Predator series.', filter: p => p.brand === 'acer' && p.category === 'laptops' },
+      'msi': { title: 'MSI Laptops', desc: 'Stealth, Raider and Creator series.', filter: p => p.brand === 'msi' && p.category === 'laptops' },
+
+      'accessories': {
+        title: 'Accessories',
+        desc: 'Headphones, keyboards, mice, chargers and more.',
+        filter: p => p.category === 'accessories',
+        subs: [
+          { id: 'headphones', label: 'Headphones' },
+          { id: 'keyboards', label: 'Keyboards' },
+          { id: 'mice', label: 'Mice' },
+          { id: 'chargers', label: 'Chargers' }
+        ]
+      },
+      'accessories-headphones': { title: 'Headphones', desc: 'Premium over-ear and wireless headphones.', filter: p => p.sub === 'headphones' },
+      'accessories-keyboards': { title: 'Keyboards', desc: 'Mechanical and wireless keyboards.', filter: p => p.sub === 'keyboards' },
+      'accessories-mice': { title: 'Mice', desc: 'Ergonomic and gaming mice.', filter: p => p.sub === 'mice' },
+      'accessories-chargers': { title: 'Chargers & Power Banks', desc: 'Fast chargers and high-capacity power banks.', filter: p => p.sub === 'chargers' },
+
+      'office': {
+        title: 'Office Components',
+        desc: 'Monitors, printers, webcams and office essentials.',
+        filter: p => p.category === 'office',
+        subs: [
+          { id: 'monitors', label: 'Monitors' },
+          { id: 'printers', label: 'Printers' },
+          { id: 'webcams', label: 'Webcams' }
+        ]
+      },
+      'office-monitors': { title: 'Monitors', desc: 'Professional and gaming monitors.', filter: p => p.sub === 'monitors' },
+      'office-printers': { title: 'Printers', desc: 'Laser and inkjet printers for home & office.', filter: p => p.sub === 'printers' },
+      'office-webcams': { title: 'Webcams', desc: 'HD webcams for video calls and streaming.', filter: p => p.sub === 'webcams' },
+
+      'gaming': {
+        title: 'Gaming',
+        desc: 'Gaming laptops, graphics cards, chairs and peripherals.',
+        filter: p => p.category === 'gaming' || p.sub === 'gaming' || (p.badge === 'Gaming'),
+        subs: [
+          { id: 'laptops', label: 'Gaming Laptops' },
+          { id: 'graphics', label: 'Graphics Cards' },
+          { id: 'chairs', label: 'Gaming Chairs' },
+          { id: 'mice', label: 'Mice & Keyboards' }
+        ]
+      },
+      'gaming-laptops': { title: 'Gaming Laptops', desc: 'High-performance laptops built for gaming.', filter: p => p.sub === 'gaming' || (p.category === 'laptops' && p.badge === 'Gaming') },
+      'gaming-graphics': { title: 'Graphics Cards', desc: 'NVIDIA and AMD GPUs for serious gaming.', filter: p => p.sub === 'graphics' },
+      'gaming-chairs': { title: 'Gaming Chairs', desc: 'Ergonomic chairs for long gaming sessions.', filter: p => p.sub === 'chairs' },
+      'gaming-mice': { title: 'Gaming Mice & Keyboards', desc: 'Precision peripherals for competitive play.', filter: p => p.sub === 'mice' && p.category === 'gaming' },
+
+      'desktop': {
+        title: 'Desktop & Server',
+        desc: 'Desktop PCs, workstations and enterprise servers.',
+        filter: p => p.category === 'desktop',
+        subs: [
+          { id: 'pcs', label: 'Desktop PCs' },
+          { id: 'servers', label: 'Servers' },
+          { id: 'workstations', label: 'Workstations' }
+        ]
+      },
+      'desktop-pcs': { title: 'Desktop PCs', desc: 'Ready-to-use desktops for home and office.', filter: p => p.sub === 'pcs' },
+      'desktop-servers': { title: 'Servers', desc: 'Reliable servers for business infrastructure.', filter: p => p.sub === 'servers' },
+      'desktop-workstations': { title: 'Workstations', desc: 'High-end workstations for professionals.', filter: p => p.sub === 'workstations' },
+
+      'gadgets': {
+        title: 'Gadgets',
+        desc: 'Cool tech gadgets, cameras, drones and more.',
+        filter: p => p.category === 'gadgets' || p.category === 'phones'
+      },
+
+      'appliances': {
+        title: 'Home Appliances',
+        desc: 'Refrigerators, washing machines, air conditioners and more.',
+        filter: p => p.category === 'appliances',
+        subs: [
+          { id: 'fridge', label: 'Refrigerators' },
+          { id: 'washer', label: 'Washing Machines' },
+          { id: 'ac', label: 'Air Conditioners' }
+        ]
+      },
+      'appliances-fridge': { title: 'Refrigerators', desc: 'Energy-efficient fridges for every kitchen.', filter: p => p.sub === 'fridge' },
+      'appliances-washer': { title: 'Washing Machines', desc: 'Front-load and top-load washers.', filter: p => p.sub === 'washer' },
+      'appliances-ac': { title: 'Air Conditioners', desc: 'Inverter ACs for efficient cooling.', filter: p => p.sub === 'ac' }
+    };
+
+    /* =====================================================
+       ROUTING (hash-based SPA)
+       ===================================================== */
+    let currentRoute = 'home';
+    let currentProducts = [];
+
+    function navigate(route) {
+      // Close any open dropdowns
+      document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+
+      // Update hash without full reload
+      if (location.hash !== '#' + route) {
+        location.hash = route;
+      }
+      showPage(route);
+    }
+
+    function showPage(route) {
+      currentRoute = route || 'home';
+      const config = categoryConfig[currentRoute] || categoryConfig['home'];
+
+      // Hide all pages
+      document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+
+      if (config.showHome) {
+        document.getElementById('page-home').classList.add('active');
+        renderFeatured();
+      } else if (config.showAI) {
+        document.getElementById('page-ai').classList.add('active');
+        document.getElementById('aiResults').innerHTML = '';
+      } else {
+        document.getElementById('page-category').classList.add('active');
+        renderCategoryPage(currentRoute, config);
+      }
+
+      // Highlight active nav item (simple)
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCategoryPage(route, config) {
+      document.getElementById('catTitle').textContent = config.title;
+      document.getElementById('catDesc').textContent = config.desc || '';
+      document.getElementById('catBreadcrumb').textContent = config.title;
+
+      // Sub-tabs
+      const tabsBox = document.getElementById('subTabs');
+      if (config.subs && config.subs.length) {
+        tabsBox.innerHTML = config.subs.map(s =>
+          `<button class="sub-tab" data-sub="${s.id}">${s.label}</button>`
+        ).join('');
+        tabsBox.querySelectorAll('.sub-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            // Navigate to more specific route if possible
+            const subRoute = route + '-' + btn.dataset.sub;
+            if (categoryConfig[subRoute]) {
+              navigate(subRoute);
+            } else {
+              // Fallback: filter current products by sub
+              tabsBox.querySelectorAll('.sub-tab').forEach(b => b.classList.remove('active'));
+              btn.classList.add('active');
+              currentProducts = products.filter(config.filter).filter(p => p.sub === btn.dataset.sub || p.brand === btn.dataset.sub);
+              applyFilters();
+            }
+          });
+        });
+      } else {
+        tabsBox.innerHTML = '';
+      }
+
+      // Initial product list
+      currentProducts = products.filter(config.filter);
+      document.getElementById('sortSelect').value = 'featured';
+      document.getElementById('catSearch').value = '';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      let list = [...currentProducts];
+      const search = (document.getElementById('catSearch')?.value || '').toLowerCase().trim();
+      const sort = document.getElementById('sortSelect')?.value || 'featured';
+
+      if (search) {
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(search) ||
+          (p.desc && p.desc.toLowerCase().includes(search)) ||
+          p.brand.toLowerCase().includes(search)
+        );
+      }
+
+      if (sort === 'price-low') list.sort((a,b) => a.price - b.price);
+      else if (sort === 'price-high') list.sort((a,b) => b.price - a.price);
+      else if (sort === 'rating') list.sort((a,b) => b.rating - a.rating);
+
+      renderProductGrid(list, 'categoryProducts');
+      document.getElementById('emptyState').style.display = list.length ? 'none' : 'block';
+    }
+
+    function renderProductGrid(list, containerId) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = list.map(p => `
+        <div class="product-card">
+          <div class="product-img">
+            ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+          </div>
+          <div class="product-body">
+            <div class="product-cat">${p.brand} · ${p.category}</div>
+            <h3 class="product-title">${p.name}</h3>
+            <div class="product-rating"><span class="stars">★★★★★</span> ${p.rating}</div>
+            <p style="font-size:0.85rem;color:var(--gray-600);margin-bottom:12px;height:36px;overflow:hidden;">${p.desc || ''}</p>
+            <div class="product-footer">
+              <div>
+                <span class="price">$${p.price}</span>
+                ${p.oldPrice ? `<span class="old-price">$${p.oldPrice}</span>` : ''}
+              </div>
+              <button class="add-btn" onclick="addToCart(${p.id})" title="Add to cart">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =====================================================
+       AI RECOMMENDATION (simple frontend logic)
+       ===================================================== */
+    function runAIRecommendation() {
+      const use = document.getElementById('aiUse').value;
+      const budget = parseInt(document.getElementById('aiBudget').value);
+      const brand = document.getElementById('aiBrand').value;
+
+      let matches = products.filter(p => p.category === 'laptops' && p.price <= budget + 300);
+      if (brand) matches = matches.filter(p => p.brand === brand);
+
+      if (use === 'gaming') {
+        matches = matches.filter(p => p.badge === 'Gaming' || p.sub === 'gaming' || p.name.toLowerCase().includes('rog') || p.name.toLowerCase().includes('legion'));
+      } else if (use === 'creative' || use === 'programming') {
+        matches = matches.filter(p => p.price >= 1200);
+      }
+
+      matches.sort((a,b) => b.rating - a.rating);
+      matches = matches.slice(0, 6);
+
+      const box = document.getElementById('aiResults');
+      if (matches.length === 0) {
+        box.innerHTML = '<div class="empty-state"><div class="icon">🤖</div><h3>No perfect match found</h3><p>Try adjusting budget or brand preference.</p></div>';
+      } else {
+        box.innerHTML = '<h3 style="grid-column:1/-1;margin-bottom:8px;">Recommended for you</h3>' +
+          matches.map(p => `
+            <div class="product-card">
+              <div class="product-img">
+                ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+                <img src="${p.image}" alt="${p.name}" loading="lazy">
+              </div>
+              <div class="product-body">
+                <div class="product-cat">${p.brand}</div>
+                <h3 class="product-title">${p.name}</h3>
+                <div class="product-rating"><span class="stars">★★★★★</span> ${p.rating}</div>
+                <div class="product-footer">
+                  <div><span class="price">$${p.price}</span></div>
+                  <button class="add-btn" onclick="addToCart(${p.id})">+</button>
+                </div>
+              </div>
+            </div>
+          `).join('');
+      }
+    }
+
+    /* =====================================================
+       CART (localStorage)
+       ===================================================== */
+    function getCart() {
+      return JSON.parse(localStorage.getItem('technova_cart') || '[]');
+    }
+    function saveCart(cart) {
+      localStorage.setItem('technova_cart', JSON.stringify(cart));
+      updateCartCount();
+    }
+    function updateCartCount() {
+      const cart = getCart();
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const el = document.getElementById('cartCount');
+      if (el) el.textContent = count;
+    }
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      let cart = getCart();
+      const exist = cart.find(i => i.id === id);
+      if (exist) exist.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, image: p.image, qty: 1 });
+      saveCart(cart);
+      alert(p.name + ' added to cart!');
+    }
+
+    /* =====================================================
+       FEATURED PRODUCTS (home)
+       ===================================================== */
+    function renderFeatured() {
+      renderProductGrid(products.slice(0, 8), 'featuredProducts');
+    }
+
+    /* =====================================================
+       COUNTDOWN
+       ===================================================== */
+    function startCountdown() {
+      const end = new Date();
+      end.setDate(end.getDate() + 5);
+      end.setHours(23, 59, 59);
+
+      function update() {
+        const now = new Date();
+        const diff = end - now;
+        if (diff <= 0) return;
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById('days').textContent = String(d).padStart(2, '0');
+        document.getElementById('hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('mins').textContent = String(m).padStart(2, '0');
+        document.getElementById('secs').textContent = String(s).padStart(2, '0');
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    /* =====================================================
+       SEARCH
+       ===================================================== */
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if (!q) return;
+      // Simple search: go to gadgets page and filter
+      currentProducts = products.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.brand.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q)
+      );
+      navigate('gadgets');
+      setTimeout(() => {
+        document.getElementById('catSearch').value = q;
+        applyFilters();
+      }, 50);
+    }
+    document.getElementById('searchInput')?.addEventListener('keypress', e => {
+      if (e.key === 'Enter') handleSearch();
+    });
+
+    /* =====================================================
+       DROPDOWN CLICK BEHAVIOR
+       ===================================================== */
+    document.querySelectorAll('[data-dropdown]').forEach(item => {
+      const link = item.querySelector(':scope > a');
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const isOpen = item.classList.contains('open');
+        // Close all others
+        document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.nav-item')) {
+        document.querySelectorAll('.nav-item.open').forEach(el => el.classList.remove('open'));
+      }
+    });
+
+    // Intercept all data-route links
+    document.addEventListener('click', e => {
+      const target = e.target.closest('[data-route]');
+      if (target) {
+        e.preventDefault();
+        const route = target.getAttribute('data-route') || target.getAttribute('href')?.replace('#','');
+        if (route) navigate(route);
+      }
+    });
+
+    // Also handle plain href="#something" inside nav
+    document.querySelectorAll('.nav-item > a, .dropdown a').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const route = href.slice(1);
+          if (route) navigate(route);
+        }
+      });
+    });
+
+    /* =====================================================
+       HASH CHANGE (Back / Forward buttons)
+       ===================================================== */
+    window.addEventListener('hashchange', () => {
+      const route = location.hash.slice(1) || 'home';
+      showPage(route);
+    });
+
+    /* =====================================================
+       INIT
+       ===================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCartCount();
+      startCountdown();
+
+      // Initial route from hash
+      const initial = location.hash.slice(1) || 'home';
+      showPage(initial);
+    });
+  </script>
+</body>
+</html>
