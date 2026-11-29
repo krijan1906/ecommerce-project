@@ -5,4 +5,5 @@ app_name = 'client_site'
 
 urlpatterns = [
     path('dashboard/',views.client_dashboard,name="dashboard"),
+    path('logout/',views.logout_view,name="logout"),
 ]

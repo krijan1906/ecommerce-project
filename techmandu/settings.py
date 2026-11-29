@@ -13,6 +13,12 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 import os 
 
+
+
+LOGIN_URL = 'authentication:login' 
+
+# OR, if it doesn't have an app_name namespace:
+# LOGIN_URL = 'login'
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
